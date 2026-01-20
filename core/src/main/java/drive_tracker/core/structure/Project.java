@@ -1,47 +1,47 @@
-package data_organization;
+package drive_tracker.core.structure;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class Client {
-    private int listItemID;
+public class Project {
+    private int listItemID, isClient, clientID;
     private String name, description;
     private long dateCreated, dateLastModified;
-    private ArrayList<Project> projects;
     private ArrayList<Drive> drives;
 
-    public Client(int listItemID, String name, String description, long dateCreated, long dateLastModified, ArrayList<Project> projects, ArrayList<Drive> drives) {
+    public Project(int listItemID, int isClient, int clientID, String name, String description, long dateCreated, long dateLastModified, ArrayList<Drive> drives) {
         this.listItemID = listItemID;
+        this.isClient = isClient;
+        this.clientID = clientID;
         this.name = name;
         this.description = description;
         this.dateCreated = dateCreated;
         this.dateLastModified = dateLastModified;
-        this.projects = projects;
         this.drives = drives;
     }
 
-    public Client(int listItemID, String name, String description, long dateCreated, long dateLastModified) {
+    public Project(int listItemID, int isClient, int clientID, String name, String description, long dateCreated) {
         this.listItemID = listItemID;
+        this.isClient = isClient;
+        this.clientID = clientID;
         this.name = name;
         this.description = description;
         this.dateCreated = dateCreated;
-        this.dateLastModified = dateLastModified;
     }
 
-    public Client() {
+    public Project() {
     }
 
     @Override
     public boolean equals(Object object) {
         if (object == null || getClass() != object.getClass()) return false;
-        Client client = (Client) object;
-        return listItemID == client.listItemID && dateCreated == client.dateCreated && dateLastModified == client.dateLastModified && Objects.equals(name, client.name) && Objects.equals(description, client.description) && Objects.equals(projects, client.projects) && Objects.equals(drives, client.drives);
+        Project project = (Project) object;
+        return listItemID == project.listItemID && isClient == project.isClient && clientID == project.clientID && dateCreated == project.dateCreated && dateLastModified == project.dateLastModified && Objects.equals(name, project.name) && Objects.equals(description, project.description) && Objects.equals(drives, project.drives);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(listItemID, name, description, dateCreated, dateLastModified, projects, drives);
+        return Objects.hash(listItemID, isClient, clientID, name, description, dateCreated, dateLastModified, drives);
     }
 
     public int getListItemID() {
@@ -50,6 +50,22 @@ public class Client {
 
     public void setListItemID(int listItemID) {
         this.listItemID = listItemID;
+    }
+
+    public int getIsClient() {
+        return isClient;
+    }
+
+    public void setIsClient(int isClient) {
+        this.isClient = isClient;
+    }
+
+    public int getClientID() {
+        return clientID;
+    }
+
+    public void setClientID(int clientID) {
+        this.clientID = clientID;
     }
 
     public String getName() {
@@ -82,14 +98,6 @@ public class Client {
 
     public void setDateLastModified(long dateLastModified) {
         this.dateLastModified = dateLastModified;
-    }
-
-    public ArrayList<Project> getProjects() {
-        return projects;
-    }
-
-    public void setProjects(ArrayList<Project> projects) {
-        this.projects = projects;
     }
 
     public ArrayList<Drive> getDrives() {

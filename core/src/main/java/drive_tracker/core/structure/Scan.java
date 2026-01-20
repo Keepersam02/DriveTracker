@@ -1,4 +1,4 @@
-package data_organization;
+package drive_tracker.core.structure;
 
 import java.util.ArrayList;
 import java.util.Objects;

@@ -1,28 +1,22 @@
-package drive_tracker.drivetracker;
+package drive_tracker.core.db;
 
 import data_organization.Client;
 import data_organization.Drive;
 import data_organization.FileEntry;
 import data_organization.FileProcessLink;
-import javafx.collections.ObservableList;
+
+import drive_tracker.core.structure.*;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
-import java.nio.file.FileVisitResult;
-import java.nio.file.FileVisitor;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.sql.Driver;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.Stack;
-import java.util.UUID;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;

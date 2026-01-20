@@ -1,6 +1,5 @@
-package data_organization;
+package drive_tracker.core.structure;
 
-import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.Objects;
 

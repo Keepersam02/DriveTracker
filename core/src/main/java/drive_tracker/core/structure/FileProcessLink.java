@@ -1,4 +1,4 @@
-package data_organization;
+package drive_tracker.core.structure;
 
 public class FileProcessLink {
     private String filePath;
